@@ -1,30 +1,30 @@
-# Airport Investment Intelligence Agent
+# Capacity Screen: Aviation Investment Intelligence Agent
 
-A chat agent that helps analysts at a US airport-modernisation investor shortlist airports where
+A chat agent that helps analysts at a US aviation-infrastructure investor shortlist the commercial airfields where
 demand is pressing on terminal and airfield capacity. You ask in plain language, by text or voice,
 and follow up ("and what about Portland?"). The LLM chooses the analysis and explains it; every
 number comes from deterministic, tested Python over public BTS, DOT, FAA and OurAirports data,
 and each answer states its data period, method, assumptions and caveats. It is not a profit
-model: no airport finances or project costs are in the data, so the score is a first screen of
+model: no facility finances or project costs are in the data, so the score is a first screen of
 demand pressure.
 
 **See the answers with no API key** (needs [uv](https://docs.astral.sh/uv/); the data is in the
-repository): `uv run airport-agent brief`. **Read:** [design](docs/design.md) (scoring, trade-offs,
+repository): `uv run capacity-screen brief`. **Read:** [design](docs/design.md) (scoring, trade-offs,
 where AI is used; about 10 minutes) and [evaluation](docs/eval-results.md).
 
 | Brief question | Answer (T-100 to 2026-08, On-Time to 2026-09) |
 |---|---|
-| New England airports for terminal expansion | BGR 65.7, BOS 64.0, PWM 63.6 of 100: a near tie whose order depends on the weights |
+| New England terminal-expansion candidates | BGR 65.7, BOS 64.0, PWM 63.6 of 100: a near tie whose order depends on the weights |
 | LA vs Santa Ana congestion | LAX 66.4 vs SNA 53.6 of 100, driven by taxi-out time and load factor, then departures per runway |
 | Long-haul share out of Anchorage | 4.9% of domestic flights are 3,000+ miles; about 18.5% with international, much of it cargo |
 | Unmet demand at SFO, and why | At least 67,382 seats a year at an 85% load-factor ceiling (about 396 flights, one a day); high fares, taxi-out and delays point to the airfield as the likely constraint (a hypothesis) |
 
 | The brief asks for | Where it is |
 |---|---|
-| Answers to the four example questions | The table above; [worked example](#example-the-briefs-four-questions); `uv run airport-agent brief`; the chat |
+| Answers to the four example questions | The table above; [worked example](#example-the-briefs-four-questions); `uv run capacity-screen brief`; the chat |
 | Public APIs for aviation data | BTS T-100 and DOT airfares (Socrata APIs), FAA NAS Status (live); [sources](#data-sources-freshness-and-limitations) |
 | Rank or compare by defined KPIs | Expansion score, congestion index, long-haul share, unmet demand ([design §2](docs/design.md#2-scoring-methodology)) |
-| Deterministic scoring, not only LLM output | `src/airport_agent/analytics/`; the LLM never computes a number |
+| Deterministic scoring, not only LLM output | `src/capacity_screen/analytics/`; the LLM never computes a number |
 | Clear reasoning, assumptions, uncertainty, scope | Every result carries period, assumptions and caveats; rankings report near ties ([design §5](docs/design.md#5-assumptions-uncertainty-and-scope)) |
 | Conversational follow-ups | Conversation history per thread; follow-up cases in the evaluation |
 | Chat interface, voice as a bonus | Web chat; speech-to-text and read-aloud |
@@ -34,7 +34,7 @@ where AI is used; about 10 minutes) and [evaluation](docs/eval-results.md).
 (see [How this was built](#how-this-was-built)). The core (analytics, tools, agent loop, chat,
 CLI) worked about four hours in. Added after that, each optional at run time and each with its
 reason in an ADR: evaluation harness, MCP server, saved threads, live FAA status, voice, hosted
-demo. Not built: a demand forecast, airport finances, slot and curfew rules as data, user
+demo. Not built: a demand forecast, facility finances, slot and curfew rules as data, user
 accounts, RAG over documents ([What I'd do next](#what-id-do-next)).
 
 ## Quick start
@@ -46,11 +46,11 @@ the frontend.
 
 ```bash
 make install
-uv run airport-agent brief                       # the brief's four questions
-uv run airport-agent rank --region new-england   # add --weights growth=0.4,scale=0.3,...
-uv run airport-agent congestion LAX SNA
-uv run airport-agent long-haul ANC --threshold 3000
-uv run airport-agent unmet-demand SFO --target-load-factor 0.85
+uv run capacity-screen brief                       # the brief's four questions
+uv run capacity-screen rank --region new-england   # add --weights growth=0.4,scale=0.3,...
+uv run capacity-screen congestion LAX SNA
+uv run capacity-screen long-haul ANC --threshold 3000
+uv run capacity-screen unmet-demand SFO --target-load-factor 0.85
 ```
 
 Add `--json` for machine-readable output.
@@ -62,7 +62,7 @@ Add `--json` for machine-readable output.
 ```bash
 make web                     # build the frontend into web/dist
 make serve                   # FastAPI + chat UI on http://localhost:8000
-uv run airport-agent chat    # or talk to the agent in the terminal
+uv run capacity-screen chat    # or talk to the agent in the terminal
 ```
 
 Without the ElevenLabs keys, spoken answers use the browser's voice.
@@ -76,8 +76,8 @@ a warning appears if the answer contains a number no tool returned.
 **3. Docker.**
 
 ```bash
-docker build -t airport-agent .
-docker run --rm -p 8000:8000 --env-file .env airport-agent
+docker build -t capacity-screen .
+docker run --rm -p 8000:8000 --env-file .env capacity-screen
 ```
 
 **4. MCP.** `make mcp` serves the same eight tools to any MCP client over stdio. It runs on
@@ -85,11 +85,11 @@ your machine from this clone, needs no API key (the client's own model does the 
 opens no network port. To use it from an MCP client such as Claude Desktop, add to its config:
 
 ```json
-{"mcpServers": {"airport": {"command": "uv",
-  "args": ["run", "--directory", "/path/to/airport-investment-agent", "airport-agent-mcp"]}}}
+{"mcpServers": {"capacity": {"command": "uv",
+  "args": ["run", "--directory", "/path/to/capacity-screen-agent", "capacity-screen-mcp"]}}}
 ```
 
-Then ask the client, for example, "rank New England airports for terminal expansion".
+Then ask the client, for example, "rank New England for terminal expansion".
 
 Not built: MCP over HTTP on the hosted demo. The brief asks for a chat interface, not tool
 access for other agents, so the server stays local (stdio, no port, no auth needed). The
@@ -100,13 +100,13 @@ per-user rate limits and an audit log, so it belongs with a production deploymen
 
 ## Example: the brief's four questions
 
-Condensed from `uv run airport-agent brief` on the 2026-12-07 snapshot (T-100 2025-09 to
+Condensed from `uv run capacity-screen brief` on the 2026-12-07 snapshot (T-100 2025-09 to
 2026-08, On-Time 2025-10 to 2026-09). The chat agent calls the same functions and quotes these
 numbers.
 
-**1. Which airports in New England are strong candidates for terminal expansion?**
+**1. Which New England facilities are strong candidates for terminal expansion?**
 
-| # | Airport | Score | Growth | Utilisation | Scale | Pricing | Airfield |
+| # | Facility | Score | Growth | Utilisation | Scale | Pricing | Airfield |
 |---|---|---|---|---|---|---|---|
 | 1 | BGR Bangor | 65.7 | 95% | 72% | 37% | 43% | 55% |
 | 2 | BOS Boston | 64.0 | 28% | 81% | 93% | 51% | 90% |
@@ -114,14 +114,14 @@ numbers.
 | 4 | BDL Hartford | 56.1 | 12% | 86% | 76% | 55% | 73% |
 | 5 | BTV Burlington | 54.5 | 22% | 80% | 48% | 93% | 46% |
 
-Components are percentiles among US airports with 100,000+ passengers. Ten airports qualify;
+Components are percentiles among US facilities with 100,000+ passengers. Ten qualify;
 47 smaller ones are excluded with a reason. BGR, BOS and PWM are a near tie (within 2.1 points):
 the same three stay on top when any weight moves by ±10 points, but their order changes in 8 of
 10 such variants (first place: BGR 6, BOS 3, PWM 1), so read them as a shortlist, not a ranking.
 BGR leads on growth (95th percentile); BOS leads on scale. The score measures demand pressure
-relative to US peers, not size, so a bigger airport does not automatically rank first.
+relative to US peers, not size, so a bigger facility does not automatically rank first.
 
-**2. Compare LA and Santa Ana airport congestion levels.**
+**2. Compare LA and Santa Ana congestion levels.**
 LAX scores 66.4 and SNA 53.6 on the congestion index (0-100). LAX's lead comes mainly from
 longer taxi-out (18.3 vs 16.1 minutes; 67th vs 37th percentile) and an 81.9% load factor (89th),
 then 66,705 departures per runway (97th). Delays are similar:
@@ -147,7 +147,7 @@ measured cause.
 flowchart LR
     subgraph Clients
         WEB[Web chat<br/>React]
-        CLI[CLI<br/>airport-agent]
+        CLI[CLI<br/>capacity-screen]
         MCPC[Any MCP client<br/>e.g. a desktop assistant]
     end
     subgraph App["Python service (one container)"]
@@ -212,7 +212,7 @@ score = 100 × Σ weight × percentile
 | pricing | fare premium over the national fare-for-distance curve | 15% |
 | airfield | departures per runway | 10% |
 
-Percentiles are within US airports with at least 100,000 passengers (228 airports in this
+Percentiles are within US facilities with at least 100,000 passengers (228 in this
 snapshot), so a score means the same thing in every question. Missing KPIs count as the median
 and are flagged. A robustness check moves each weight by ±10 points and reports any change to
 the top three or their order, and near ties. Weights can be changed per question. The congestion index, long-haul share and
@@ -220,17 +220,17 @@ unmet-demand estimate are defined in [docs/design.md](docs/design.md#2-scoring-m
 
 ## Data sources, freshness and limitations
 
-Names are the publishers' own. Each source is used up to its latest published period; the
+Names are the publishers' own; full titles and links are in [docs/data-sources.md](docs/data-sources.md). Each source is used up to its latest published period; the
 update date is what the publisher reports, recorded by `make refresh` in
 `data/snapshot/manifest.json` and shown in the app's data panel.
 
 | Source (publisher) | Access | Period in snapshot | Updated by the source | Use |
 |---|---|---|---|---|
-| [AFF - T100 Segment Summary By Origin Airport](https://data.bts.gov/d/r495-tyji) (BTS) | API (Socrata) | 2019-01 to 2026-08, monthly | 2026-11-18 | Passengers, seats, departures, distance |
-| [Reporting Carrier On-Time Performance (1987-present)](https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ) (BTS) | Monthly files | 2025-10 to 2026-09 | 2026-11-19 (newest month) | Taxi-out, delays, flight distance |
-| [Consumer Airfare Report: Table 1a - All U.S. Airport Pair Markets](https://data.transportation.gov/d/tfrh-tu9e) (DOT) | API (Socrata) | 2025-Q2 to 2026-Q1 | 2026-09-03 | Fare premium |
-| [Passenger Boarding (Enplanement) and All-Cargo Data for U.S. Airports](https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger) (FAA) | XLSX file | CY2025 | 2026-09-28 | Hub class |
-| [OurAirports open data](https://ourairports.com/data/) (community, public domain) | CSV files | current | 2026-12-06 | Names, states, runways |
+| T-100 Segment Summary (BTS) | API (Socrata) | 2019-01 to 2026-08, monthly | 2026-11-18 | Passengers, seats, departures, distance |
+| Reporting Carrier On-Time Performance (BTS) | Monthly files | 2025-10 to 2026-09 | 2026-11-19 (newest month) | Taxi-out, delays, flight distance |
+| Consumer Airfare Report, Table 1a (DOT) | API (Socrata) | 2025-Q2 to 2026-Q1 | 2026-09-03 | Fare premium |
+| Passenger Boarding (Enplanement) and All-Cargo Data (FAA) | XLSX file | CY2025 | 2026-09-28 | Hub class |
+| OurAirports open data (community, public domain) | CSV files | current | 2026-12-06 | Names, states, runways |
 | FAA NAS Status | API, live | at question time | live | Current delays, shown not scored |
 
 No source needs a key. The snapshot was built on 2026-12-07; `make refresh` rebuilds it
@@ -267,13 +267,13 @@ Services that receive data, and what they get:
 
 ## Assumptions and scope
 
-- US airports only. Analysis support for analysts, not investment advice.
+- US facilities only. Analysis support for analysts, not investment advice.
 - The score measures demand pressing on capacity, which is a proxy for where renovation can pay
   off. It does not model revenue or construction cost.
 - Default parameters are assumptions and can be changed: the weights, the 100,000-passenger
   universe, the 3,000-mile long-haul threshold and the 85% load-factor ceiling.
 - Unmet demand is a lower bound: travellers who never found a seat are not in any public data.
-- The agent may mention facts it knows that are not in the data (such as an airport's curfew),
+- The agent may mention facts it knows that are not in the data (such as a night curfew),
   but only labelled as background to verify.
 
 ## Testing and evaluation
@@ -347,7 +347,7 @@ each row is one run, and every agent row now passes, so the set no longer separa
 held-out set written after the prompt is frozen, and three runs per case, are the next step.
 The recorded runs were not repeated after the last prompt change (the near-tie rule, which
 changes only how ranking answers word a close result); the numbers are those runs, re-scored.
-`python -m airport_agent.evals.rescore` re-scores the saved answers offline (the four agent rows predate per-case saving; the main run above was re-scored), and CI fails if a
+`python -m capacity_screen.evals.rescore` re-scores the saved answers offline (the four agent rows predate per-case saving; the main run above was re-scored), and CI fails if a
 scorer change would move a published number.
 
 ## Scaling this up
@@ -366,7 +366,7 @@ model provider's tokens per minute and the spend, not CPU, so they are managed i
   (an analyst waiting on an answer goes before a nightly batch), backpressure (a 429 with
   retry-after rather than a queue that grows without bound), model routing and fallback, and
   one cost report.
-- **Queues for work nobody is waiting on**: batch scoring of every airport or of many weight
+- **Queues for work nobody is waiting on**: batch scoring of every facility or of many weight
   scenarios runs as jobs (SQS-style task queues, one consumer per job) and writes results to a
   table the chat reads. Kafka earns its place only for event streams that several consumers
   replay, such as data-refresh events or an audit trail of agent actions.
@@ -389,14 +389,14 @@ model provider's tokens per minute and the spend, not CPU, so they are managed i
 - **Validate the weights with the investment team:** back-test the score against past
   investments and the team's own rankings, then set the default weights and universe together.
 - **Success metrics:** time to a first shortlist, share of answers with no unsupported numbers,
-  analyst corrections per answer, and how many shortlisted airports reach deeper review.
+  analyst corrections per answer, and how many shortlisted facilities reach deeper review.
 
 ## What I'd do next
 
 1. Route-level T-100 data, to see which markets drive growth and where capacity is missing.
-2. Gate and terminal inventory (airport master plans, FAA data) for real capacity, not proxies.
+2. Gate and terminal inventory (facility master plans, FAA data) for real capacity, not proxies.
 3. OAG or Cirium schedules for forward-looking capacity.
-4. Census demand drivers: population and income growth in each airport's catchment.
+4. Census demand drivers: population and income growth in each facility's catchment.
 5. A revenue-per-passenger indicator next to the score, to move from demand pressure toward profit.
 6. Evals in CI against a recorded model, so regressions show up on every change.
 7. Authentication and per-user history for the chat app.
@@ -405,7 +405,7 @@ model provider's tokens per minute and the spend, not CPU, so they are managed i
 
 ```
 data/snapshot/       committed Parquet snapshot + provenance manifest
-src/airport_agent/   data ingestion, analytics, tools, agent, API, MCP server, evals
+src/capacity_screen/   data ingestion, analytics, tools, agent, API, MCP server, evals
 web/                 React chat frontend
 evals/               golden question set
 deploy/              ECS task definition (production design; the demo runs on Lightsail, ADR 0010)

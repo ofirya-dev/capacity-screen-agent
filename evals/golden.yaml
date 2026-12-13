@@ -1,7 +1,7 @@
 # Golden set for the agent-vs-baseline evaluation.
 #
 # No expected numbers are typed here. Each check names an analytics query; the harness runs it
-# against the data snapshot at evaluation time (src/airport_agent/evals/truth.py), so the golden
+# against the data snapshot at evaluation time (src/capacity_screen/evals/truth.py), so the golden
 # set stays correct when the snapshot is refreshed.
 #
 # Fields

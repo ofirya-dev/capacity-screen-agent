@@ -41,14 +41,14 @@ Example task definition (condensed; the full file is in `deploy/`):
 
 ```json
 {
-  "family": "airport-agent",
+  "family": "capacity-screen",
   "requiresCompatibilities": ["FARGATE"],
   "networkMode": "awsvpc",
   "cpu": "512",
   "memory": "1024",
   "containerDefinitions": [{
     "name": "app",
-    "image": "<account>.dkr.ecr.<region>.amazonaws.com/airport-agent:<git-sha>",
+    "image": "<account>.dkr.ecr.<region>.amazonaws.com/capacity-screen:<git-sha>",
     "portMappings": [{ "containerPort": 8000 }],
     "environment": [{ "name": "RATE_LIMIT_PER_MINUTE", "value": "20" }],
     "secrets": [
@@ -57,7 +57,7 @@ Example task definition (condensed; the full file is in `deploy/`):
     ],
     "healthCheck": { "command": ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"] },
     "logConfiguration": { "logDriver": "awslogs", "options": {
-      "awslogs-group": "/ecs/airport-agent", "awslogs-region": "<region>", "awslogs-stream-prefix": "app" } }
+      "awslogs-group": "/ecs/capacity-screen", "awslogs-region": "<region>", "awslogs-stream-prefix": "app" } }
   }]
 }
 ```
@@ -86,8 +86,8 @@ for cost (no ALB or NAT gateway, about USD 25-30 a month for ECS Express Mode) a
   container's disk and lost on each new deployment). The container reaches the table with the
   access key of an IAM user limited to that table, passed like the other keys.
 - Teardown, which stops all billing: `aws lightsail delete-container-service --service-name
-  airport-agent --region eu-central-1`; delete the IAM user's access key, then `aws
-  cloudformation delete-stack --stack-name airport-agent-threads --region eu-central-1` (the
+  capacity-screen --region eu-central-1`; delete the IAM user's access key, then `aws
+  cloudformation delete-stack --stack-name capacity-screen-threads --region eu-central-1` (the
   table and the user); then delete the ECR repository and revoke the demo keys.
 
 ## What would change it

@@ -12,8 +12,8 @@ from mcp import Client
 from mcp.types import TextContent
 from pydantic import BaseModel, Field
 
-from airport_agent import mcp_server
-from airport_agent.mcp_server import build_server
+from capacity_screen import mcp_server
+from capacity_screen.mcp_server import build_server
 
 
 class EchoArgs(BaseModel):
@@ -121,6 +121,6 @@ def test_default_registry_is_loaded_lazily(monkeypatch: pytest.MonkeyPatch) -> N
         imported.append(name)
         return FakeModule()
 
-    monkeypatch.setattr("airport_agent.mcp_server.importlib.import_module", fake_import)
+    monkeypatch.setattr("capacity_screen.mcp_server.importlib.import_module", fake_import)
     assert mcp_server.default_registry() is sentinel
-    assert imported == ["airport_agent.tools"]
+    assert imported == ["capacity_screen.tools"]

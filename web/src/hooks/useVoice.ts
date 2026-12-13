@@ -5,8 +5,8 @@ import { speechChunks } from "@/lib/speech";
 
 /** Long enough for a spoken question; short enough that a forgotten mic cannot run up a bill. */
 export const MAX_RECORDING_S = 30;
-const AUTO_KEY = "airport-agent.speaker";
-const RATE_KEY = "airport-agent.speech-rate";
+const AUTO_KEY = "capacity-screen.speaker";
+const RATE_KEY = "capacity-screen.speech-rate";
 /** A 429 that lasts longer than this is the daily budget, not a burst: stay on the browser voice. */
 const BUDGET_RETRY_S = 120;
 /** Recent pieces of audio, so replaying an answer costs nothing and does not count against limits. */

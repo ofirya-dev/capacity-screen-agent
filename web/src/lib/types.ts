@@ -1,4 +1,4 @@
-/** Mirrors the agent's AgentEvent union (src/airport_agent/agent), as sent over /api/chat. */
+/** Mirrors the agent's AgentEvent union (src/capacity_screen/agent), as sent over /api/chat. */
 
 export type JsonObject = { [key: string]: unknown };
 

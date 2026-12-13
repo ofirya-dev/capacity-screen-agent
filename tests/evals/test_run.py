@@ -12,12 +12,12 @@ from typing import Any
 
 import pytest
 
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.analytics.long_haul import long_haul_share
-from airport_agent.evals.baseline import OpenAIBaseline, Prices
-from airport_agent.evals.golden import load_cases
-from airport_agent.evals.run import AgentLike, main, run_agent_case
-from airport_agent.evals.scorer import RunRecord
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.analytics.long_haul import long_haul_share
+from capacity_screen.evals.baseline import OpenAIBaseline, Prices
+from capacity_screen.evals.golden import load_cases
+from capacity_screen.evals.run import AgentLike, main, run_agent_case
+from capacity_screen.evals.scorer import RunRecord
 
 GOLDEN = """
 - id: anc
@@ -246,7 +246,7 @@ def test_openai_baseline_records_errors() -> None:
 
 
 def test_research_baseline_sends_hosted_tools_and_counts_their_use() -> None:
-    from airport_agent.evals.baseline import RESEARCH_TOOLS
+    from capacity_screen.evals.baseline import RESEARCH_TOOLS
 
     class Searching(FakeResponses):
         def create(self, **kwargs: Any) -> Any:

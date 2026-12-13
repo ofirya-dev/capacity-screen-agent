@@ -5,9 +5,9 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from airport_agent.data.http import Fetcher
-from airport_agent.data.snapshot import MANIFEST, Loader, build
-from airport_agent.data.sources import SourceInfo
+from capacity_screen.data.http import Fetcher
+from capacity_screen.data.snapshot import MANIFEST, Loader, build
+from capacity_screen.data.sources import SourceInfo
 
 TODAY = date(2026, 12, 6)
 

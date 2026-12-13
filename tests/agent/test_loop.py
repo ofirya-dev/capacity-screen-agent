@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from airport_agent.agent import (
+from capacity_screen.agent import (
     AGENT_EVENT,
     AgentEvent,
     AgentSettings,
@@ -19,10 +19,10 @@ from airport_agent.agent import (
     ToolCallEvent,
     ToolResultEvent,
 )
-from airport_agent.agent.core import Agent
-from airport_agent.agent.prompt import SYSTEM_PROMPT
-from airport_agent.agent.session import SessionStore, SqliteSessionBackend
-from airport_agent.agent.testing import (
+from capacity_screen.agent.core import Agent
+from capacity_screen.agent.prompt import SYSTEM_PROMPT
+from capacity_screen.agent.session import SessionStore, SqliteSessionBackend
+from capacity_screen.agent.testing import (
     FakeLLM,
     FakeResponse,
     FakeStep,
@@ -30,8 +30,8 @@ from airport_agent.agent.testing import (
     offline_registry,
     tool_call,
 )
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.tools import ToolRegistry
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.tools import ToolRegistry
 
 
 @pytest.fixture

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from airport_agent.evals.numbers import extract_numbers, is_incidental, matches, matches_any
+from capacity_screen.evals.numbers import extract_numbers, is_incidental, matches, matches_any
 
 
 def _values(text: str) -> list[tuple[float, bool]]:

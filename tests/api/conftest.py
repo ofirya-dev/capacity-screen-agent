@@ -11,9 +11,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
 
-from airport_agent.api.agent_port import ChatAgent
-from airport_agent.api.app import create_app
-from airport_agent.api.settings import Settings
+from capacity_screen.api.agent_port import ChatAgent
+from capacity_screen.api.app import create_app
+from capacity_screen.api.settings import Settings
 
 
 class ToolCallEvent(BaseModel):

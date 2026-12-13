@@ -1,6 +1,6 @@
 import pytest
 
-from airport_agent.analytics.kpis import KpiTable
+from capacity_screen.analytics.kpis import KpiTable
 
 
 def test_t12m_kpis_match_hand_calculation(table: KpiTable) -> None:

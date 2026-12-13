@@ -1,6 +1,6 @@
 # Evaluation: tool-using agent vs. the same model without tools
 
-Generated 2026-12-07T01:20:36+00:00 with model `gpt-6.2-sol` (reasoning effort low) on data for T-100 2025-09 to 2026-08, On-Time 2025-10 to 2026-09. Produced by `make eval` (`python -m airport_agent.evals.run`); cases in `evals/golden.yaml`, raw results in `evals/results/latest.json`. Expected values are computed from the analytics at run time and scored by fixed rules (see `src/airport_agent/evals/scorer.py`); no LLM grades another LLM.
+Generated 2026-12-07T01:20:36+00:00 with model `gpt-6.2-sol` (reasoning effort low) on data for T-100 2025-09 to 2026-08, On-Time 2025-10 to 2026-09. Produced by `make eval` (`python -m capacity_screen.evals.run`); cases in `evals/golden.yaml`, raw results in `evals/results/latest.json`. Expected values are computed from the analytics at run time and scored by fixed rules (see `src/capacity_screen/evals/scorer.py`); no LLM grades another LLM.
 
 ## Summary
 

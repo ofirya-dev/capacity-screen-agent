@@ -7,13 +7,13 @@ import pytest
 from fastapi import HTTPException, Request
 from fastapi.testclient import TestClient
 
-from airport_agent.api.app import create_app
-from airport_agent.api.security import (
+from capacity_screen.api.app import create_app
+from capacity_screen.api.security import (
     FAILED_CODES_PER_MINUTE,
     Guard,
     RateLimiter,
 )
-from airport_agent.api.settings import Settings
+from capacity_screen.api.settings import Settings
 from tests.api.conftest import MakeClient, StubAgent
 
 CHAT = {"message": "hello"}
@@ -117,7 +117,7 @@ def test_rate_limiter_window_slides() -> None:
 def test_snapshot_returns_the_manifest(
     client: TestClient, snapshot_dir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("AIRPORT_AGENT_DATA_DIR", str(snapshot_dir.parent))
+    monkeypatch.setenv("CAPACITY_SCREEN_DATA_DIR", str(snapshot_dir.parent))
     body = client.get("/api/snapshot").json()
     assert "built_at" in body
     assert {t["table"] for t in body["tables"]} >= {"t100_airport_month", "airports"}
@@ -126,14 +126,14 @@ def test_snapshot_returns_the_manifest(
 def test_snapshot_missing_is_404(
     client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("AIRPORT_AGENT_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CAPACITY_SCREEN_DATA_DIR", str(tmp_path))
     assert client.get("/api/snapshot").status_code == 404
 
 
 def test_serves_the_built_web_ui(tmp_path: Path) -> None:
-    (tmp_path / "index.html").write_text("<!doctype html><title>Airport agent</title>")
+    (tmp_path / "index.html").write_text("<!doctype html><title>Capacity screen</title>")
     client = TestClient(create_app(StubAgent, Settings(), web_dist=tmp_path))
-    assert "Airport agent" in client.get("/").text
+    assert "Capacity screen" in client.get("/").text
     assert client.get("/api/health").status_code == 200
 
 
@@ -173,10 +173,10 @@ def test_the_log_names_the_label_never_the_code(
     make_client: MakeClient, caplog: pytest.LogCaptureFixture
 ) -> None:
     client = make_client(access_code=CODE, reviewer_access_code=REVIEWER_CODE)
-    with caplog.at_level("INFO", logger="airport_agent.api.security"):
+    with caplog.at_level("INFO", logger="capacity_screen.api.security"):
         for _ in range(2):
             client.get("/api/snapshot", headers={"X-Access-Code": REVIEWER_CODE})
-    lines = [r.getMessage() for r in caplog.records if r.name == "airport_agent.api.security"]
+    lines = [r.getMessage() for r in caplog.records if r.name == "capacity_screen.api.security"]
     assert lines == ["first request with the reviewer access code"]
     assert REVIEWER_CODE not in caplog.text
 

@@ -8,7 +8,7 @@ from collections.abc import Generator
 import anyio
 import pytest
 
-from airport_agent.api.app import close_when_done
+from capacity_screen.api.app import close_when_done
 
 pytestmark = pytest.mark.anyio
 

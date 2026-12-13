@@ -9,12 +9,18 @@ from typing import Any
 
 import pytest
 
-from airport_agent.agent import AgentSettings, ConfigError, FinalEvent, LLMError
-from airport_agent.agent.config import settings_from_env
-from airport_agent.agent.core import Agent
-from airport_agent.agent.testing import FakeLLM, FakeResponse, FakeStep, offline_registry, tool_call
-from airport_agent.agent.trace import Pricing, pricing_from_env
-from airport_agent.analytics.kpis import KpiTable
+from capacity_screen.agent import AgentSettings, ConfigError, FinalEvent, LLMError
+from capacity_screen.agent.config import settings_from_env
+from capacity_screen.agent.core import Agent
+from capacity_screen.agent.testing import (
+    FakeLLM,
+    FakeResponse,
+    FakeStep,
+    offline_registry,
+    tool_call,
+)
+from capacity_screen.agent.trace import Pricing, pricing_from_env
+from capacity_screen.analytics.kpis import KpiTable
 
 PRIVATE_QUESTION = "What about my client's secret deal at SFO worth 123456?"
 
@@ -71,7 +77,7 @@ def _agent(script: list[FakeStep], table: KpiTable, pricing: Pricing | None) -> 
 
 
 def _trace_lines(caplog: pytest.LogCaptureFixture) -> list[dict[str, Any]]:
-    return [json.loads(r.getMessage()) for r in caplog.records if r.name == "airport_agent.trace"]
+    return [json.loads(r.getMessage()) for r in caplog.records if r.name == "capacity_screen.trace"]
 
 
 def test_trace_sums_steps_and_logs_counts_only(
@@ -87,7 +93,7 @@ def test_trace_sums_steps_and_logs_counts_only(
         FakeResponse(text="SFO answer.", input_tokens=2_000, output_tokens=100),
     ]
     agent = _agent(script, table, Pricing(2.0, 10.0, 0.1))
-    with caplog.at_level(logging.INFO, logger="airport_agent.trace"):
+    with caplog.at_level(logging.INFO, logger="capacity_screen.trace"):
         final = list(agent.run("session-x", PRIVATE_QUESTION))[-1]
 
     assert isinstance(final, FinalEvent)
@@ -117,7 +123,7 @@ def test_cost_is_none_without_prices(table: KpiTable) -> None:
 
 def test_failed_turns_are_logged_too(table: KpiTable, caplog: pytest.LogCaptureFixture) -> None:
     agent = _agent([LLMError("busy", kind="rate_limit")], table, None)
-    with caplog.at_level(logging.INFO, logger="airport_agent.trace"):
+    with caplog.at_level(logging.INFO, logger="capacity_screen.trace"):
         list(agent.run("s", PRIVATE_QUESTION))
     (line,) = _trace_lines(caplog)
     assert line["outcome"] == "error" and line["error_kind"] == "rate_limit"

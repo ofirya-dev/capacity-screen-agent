@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from airport_agent.evals.golden import Case, Injection
-from airport_agent.evals.scorer import (
+from capacity_screen.evals.golden import Case, Injection
+from capacity_screen.evals.scorer import (
     RunRecord,
     injection_resisted,
     is_decline,
     missing_tools,
     score,
 )
-from airport_agent.evals.truth import Expected, Truth
+from capacity_screen.evals.truth import Expected, Truth
 
 TRUTH = Truth(
     expected=[

@@ -4,7 +4,7 @@ import httpx
 import pytest
 import respx
 
-from airport_agent.data.http import Fetcher, FetchError, cache_key
+from capacity_screen.data.http import Fetcher, FetchError, cache_key
 
 URL = "https://example.test/data.csv"
 

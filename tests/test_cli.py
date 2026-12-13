@@ -3,12 +3,12 @@ from pathlib import Path
 
 import pytest
 
-from airport_agent.cli import main
+from capacity_screen.cli import main
 
 
 @pytest.fixture(autouse=True)
 def fixture_snapshot(snapshot_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("AIRPORT_AGENT_DATA_DIR", str(snapshot_dir.parent))
+    monkeypatch.setenv("CAPACITY_SCREEN_DATA_DIR", str(snapshot_dir.parent))
 
 
 def test_brief_answers_all_four_questions(capsys: pytest.CaptureFixture[str]) -> None:
@@ -37,8 +37,8 @@ def test_errors_return_non_zero_codes(capsys: pytest.CaptureFixture[str]) -> Non
 
 
 def test_chat_turn_streams_tools_text_and_trace(capsys: pytest.CaptureFixture[str]) -> None:
-    from airport_agent.agent.testing import fake_agent, tool_call
-    from airport_agent.cli import chat_turn
+    from capacity_screen.agent.testing import fake_agent, tool_call
+    from capacity_screen.cli import chat_turn
 
     agent = fake_agent([[tool_call("long_haul_share", airport="ANC")], "About 4.9% domestic."])
 
@@ -50,8 +50,8 @@ def test_chat_turn_streams_tools_text_and_trace(capsys: pytest.CaptureFixture[st
 
 
 def test_chat_turn_reports_errors(capsys: pytest.CaptureFixture[str]) -> None:
-    from airport_agent.agent.testing import fake_agent
-    from airport_agent.cli import chat_turn
+    from capacity_screen.agent.testing import fake_agent
+    from capacity_screen.cli import chat_turn
 
     agent = fake_agent([RuntimeError("provider down")])
 
@@ -62,7 +62,7 @@ def test_chat_turn_reports_errors(capsys: pytest.CaptureFixture[str]) -> None:
 def test_load_env_file_never_overrides_the_environment(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from airport_agent.config import load_env_file
+    from capacity_screen.config import load_env_file
 
     env_file = tmp_path / "local.env"
     env_file.write_text("# comment\nEXAMPLE_A='quoted'\nexport EXAMPLE_B=2\nEXAMPLE_C=\n", "utf-8")

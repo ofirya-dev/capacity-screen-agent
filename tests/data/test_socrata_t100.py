@@ -5,9 +5,9 @@ import httpx
 import pytest
 import respx
 
-from airport_agent.data import socrata
-from airport_agent.data.http import Fetcher
-from airport_agent.data.sources import t100
+from capacity_screen.data import socrata
+from capacity_screen.data.http import Fetcher
+from capacity_screen.data.sources import t100
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

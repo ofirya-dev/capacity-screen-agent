@@ -20,7 +20,7 @@ in the user's messages. The score screens for demand pressing on capacity, not f
 flowchart LR
     subgraph Clients
         WEB[Web chat<br/>React]
-        CLI[CLI<br/>airport-agent]
+        CLI[CLI<br/>capacity-screen]
         MCPC[Any MCP client<br/>e.g. a desktop assistant]
     end
     subgraph App["Python service (one container)"]
@@ -44,8 +44,8 @@ flowchart LR
 
 - **Snapshot and analytics.** A batch job pulls five public sources into Parquet with a
   provenance manifest, committed so app, tests and evals run offline on the same numbers.
-  The analytics (`src/airport_agent/analytics/`) are pure functions over it;
-  `uv run airport-agent brief` answers the brief's four questions with no key.
+  The analytics (`src/capacity_screen/analytics/`) are pure functions over it;
+  `uv run capacity-screen brief` answers the brief's four questions with no key.
 - **Tools** (`tools/catalog.py`): eight wrappers with strict input schemas; analysis results
   carry period, method and caveats. Only the live FAA status tool calls the network; its result
   is shown, not scored.

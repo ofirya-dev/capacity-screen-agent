@@ -1,8 +1,8 @@
 import pytest
 from pydantic import ValidationError
 
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.analytics.scoring import Weights, rank_airports
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.analytics.scoring import Weights, rank_airports
 
 NEW_ENGLAND = ["BOS", "PVD", "PWM", "XSM"]
 
@@ -71,7 +71,7 @@ def test_robustness_reports_weight_sensitivity(table: KpiTable) -> None:
 
 
 def test_robustness_reports_order_changes_first_places_and_a_near_tie(table: KpiTable) -> None:
-    from airport_agent.analytics.geography import airports_in_states, region_states
+    from capacity_screen.analytics.geography import airports_in_states, region_states
 
     states = region_states("new-england") or []
     ranking = rank_airports(airports_in_states(states, table), table)

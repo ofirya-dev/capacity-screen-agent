@@ -9,10 +9,10 @@ import httpx
 import pytest
 from pydantic import BaseModel
 
-from airport_agent.analytics.geography import REGIONS
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.data.faa_status import AirportEvent, StatusReport
-from airport_agent.tools import (
+from capacity_screen.analytics.geography import REGIONS
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.data.faa_status import AirportEvent, StatusReport
+from capacity_screen.tools import (
     TOOLS,
     Tool,
     ToolContext,
@@ -20,7 +20,7 @@ from airport_agent.tools import (
     default_registry,
     strict_schema,
 )
-from airport_agent.tools.catalog import RegionName
+from capacity_screen.tools.catalog import RegionName
 
 EXPECTED_TOOLS = [
     "resolve_airports",

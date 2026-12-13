@@ -3,7 +3,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from airport_agent.api.threads import MAX_TITLE_CHARS, MAX_TURN_CHARS, ThreadStore
+from capacity_screen.api.threads import MAX_TITLE_CHARS, MAX_TURN_CHARS, ThreadStore
 
 DAY = 86_400.0
 

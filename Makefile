@@ -19,27 +19,27 @@ typecheck: ## Run mypy in strict mode
 	uv run mypy
 
 test: ## Run the test suite with coverage
-	uv run pytest --cov=airport_agent --cov-report=term-missing
+	uv run pytest --cov=capacity_screen --cov-report=term-missing
 
 check: lint typecheck test ## Everything CI runs
 
 refresh: ## Rebuild data/snapshot from the public sources (downloads ~400 MB, takes minutes)
-	uv run python -m airport_agent.data.refresh
+	uv run python -m capacity_screen.data.refresh
 
 eval: ## Compare the agent with a no-tools baseline (needs OPENAI_API_KEY; writes docs/eval-results.md)
-	uv run python -m airport_agent.evals.run
+	uv run python -m capacity_screen.evals.run
 
 eval-models: ## Run the golden set on each model in evals/models.yaml (needs OPENAI_API_KEY; writes docs/eval-models.md)
-	uv run python -m airport_agent.evals.models
+	uv run python -m capacity_screen.evals.models
 
 eval-charts: ## Redraw the README eval charts from evals/results (no API calls; writes docs/images/eval-*.svg)
-	uv run python -m airport_agent.evals.charts
+	uv run python -m capacity_screen.evals.charts
 
 mcp: ## Serve the agent tools over MCP (stdio) for an MCP client
-	uv run airport-agent-mcp
+	uv run capacity-screen-mcp
 
 web: ## Build the chat UI into web/dist (needs Node 22+)
 	cd web && npm ci && npm run build
 
 serve: ## Run the API and the built UI on http://localhost:8000 (reads .env if present)
-	uv run $(if $(wildcard .env),--env-file .env) uvicorn airport_agent.api.app:app --port 8000
+	uv run $(if $(wildcard .env),--env-file .env) uvicorn capacity_screen.api.app:app --port 8000

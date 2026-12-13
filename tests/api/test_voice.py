@@ -6,8 +6,8 @@ import httpx
 import pytest
 import respx
 
-from airport_agent.api import voice
-from airport_agent.api.settings import Settings
+from capacity_screen.api import voice
+from capacity_screen.api.settings import Settings
 from tests.api.conftest import MakeClient
 
 AUDIO = {"audio": ("speech.webm", b"\x1aE\xdf\xa3fake-opus", "audio/webm;codecs=opus")}

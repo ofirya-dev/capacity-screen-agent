@@ -6,8 +6,8 @@ import httpx
 import openpyxl
 import respx
 
-from airport_agent.data.http import Fetcher
-from airport_agent.data.sources import airfare, faa_boardings, ourairports
+from capacity_screen.data.http import Fetcher
+from capacity_screen.data.sources import airfare, faa_boardings, ourairports
 
 TODAY = date(2026, 12, 6)
 

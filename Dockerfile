@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Container image for the chat app: FastAPI serving the API and the built web UI.
-# Build: docker build -t airport-agent .
-# Run:   docker run --rm -p 8000:8000 --env-file .env airport-agent
+# Build: docker build -t capacity-screen .
+# Run:   docker run --rm -p 8000:8000 --env-file .env capacity-screen
 # Secrets (OPENAI_API_KEY, ELEVENLABS_API_KEY, APP_ACCESS_CODE) are passed at run time, never baked in.
 
 # --- Stage 1: build the web UI -------------------------------------------------------------
@@ -35,10 +35,10 @@ COPY data/snapshot/ data/snapshot/
 COPY --from=web /web/dist web/dist
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
-    AIRPORT_AGENT_DATA_DIR=/app/data \
-    AIRPORT_AGENT_CACHE_DIR=/tmp/airport-agent-cache
+    CAPACITY_SCREEN_DATA_DIR=/app/data \
+    CAPACITY_SCREEN_CACHE_DIR=/tmp/capacity-screen-cache
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
-CMD ["uvicorn", "airport_agent.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "capacity_screen.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -13,11 +13,11 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.analytics.store import Store
-from airport_agent.data.http import Fetcher
-from airport_agent.data.snapshot import build
-from airport_agent.data.sources import SourceInfo
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.analytics.store import Store
+from capacity_screen.data.http import Fetcher
+from capacity_screen.data.snapshot import build
+from capacity_screen.data.sources import SourceInfo
 
 LATEST = date(2026, 8, 1)
 

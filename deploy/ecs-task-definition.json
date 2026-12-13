@@ -1,5 +1,5 @@
 {
-  "family": "airport-agent",
+  "family": "capacity-screen",
   "requiresCompatibilities": ["FARGATE"],
   "networkMode": "awsvpc",
   "cpu": "512",
@@ -8,12 +8,12 @@
     "cpuArchitecture": "X86_64",
     "operatingSystemFamily": "LINUX"
   },
-  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/airport-agent-execution",
-  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/airport-agent-task",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/capacity-screen-execution",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/capacity-screen-task",
   "containerDefinitions": [
     {
       "name": "app",
-      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/airport-agent:<IMAGE_TAG>",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/capacity-screen:<IMAGE_TAG>",
       "essential": true,
       "user": "app",
       "readonlyRootFilesystem": true,
@@ -27,20 +27,20 @@
       "environment": [
         { "name": "OPENAI_MODEL", "value": "<OPENAI_MODEL from .env.example>" },
         { "name": "RATE_LIMIT_PER_MINUTE", "value": "20" },
-        { "name": "THREADS_TABLE", "value": "airport-agent-threads" }
+        { "name": "THREADS_TABLE", "value": "capacity-screen-threads" }
       ],
       "secrets": [
         {
           "name": "OPENAI_API_KEY",
-          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/airport-agent/OPENAI_API_KEY"
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/capacity-screen/OPENAI_API_KEY"
         },
         {
           "name": "ELEVENLABS_API_KEY",
-          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/airport-agent/ELEVENLABS_API_KEY"
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/capacity-screen/ELEVENLABS_API_KEY"
         },
         {
           "name": "APP_ACCESS_CODE",
-          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/airport-agent/APP_ACCESS_CODE"
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/capacity-screen/APP_ACCESS_CODE"
         }
       ],
       "mountPoints": [
@@ -61,7 +61,7 @@
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/airport-agent",
+          "awslogs-group": "/ecs/capacity-screen",
           "awslogs-region": "<REGION>",
           "awslogs-stream-prefix": "app",
           "awslogs-create-group": "false"

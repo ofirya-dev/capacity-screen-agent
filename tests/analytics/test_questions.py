@@ -2,10 +2,10 @@
 
 import pytest
 
-from airport_agent.analytics.congestion import compare_congestion
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.analytics.long_haul import long_haul_share
-from airport_agent.analytics.unmet_demand import unmet_demand
+from capacity_screen.analytics.congestion import compare_congestion
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.analytics.long_haul import long_haul_share
+from capacity_screen.analytics.unmet_demand import unmet_demand
 
 
 def test_congestion_compares_two_airports_on_a_national_scale(table: KpiTable) -> None:

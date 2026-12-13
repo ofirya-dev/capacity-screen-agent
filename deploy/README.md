@@ -12,7 +12,7 @@ Replace `<ACCOUNT_ID>`, `<REGION>` and `<IMAGE_TAG>` before using anything.
 | `iam-task-role-policy.json` | Policy for the task role: read and write the conversations table. Nothing else |
 | `dynamodb-threads.yaml` | CloudFormation for the conversations table (the stack the demo uses) |
 
-The **task role** (`airport-agent-task`) has one policy: `GetItem`, `PutItem`, `UpdateItem` and `Query` on the
+The **task role** (`capacity-screen-task`) has one policy: `GetItem`, `PutItem`, `UpdateItem` and `Query` on the
 conversations table named in `THREADS_TABLE`, so conversations survive deployments. No scan, no delete. Everything
 else the app calls (OpenAI, ElevenLabs, the FAA status API) is over the internet with keys from SSM. The **execution role** is used only
 by ECS to start the task. If the parameters are encrypted with a customer-managed KMS key rather than the
@@ -23,9 +23,9 @@ default `aws/ssm` key, add `kms:Decrypt` on that one key.
 Three `SecureString` parameters, entered by hand, never committed:
 
 ```bash
-aws ssm put-parameter --type SecureString --name /airport-agent/OPENAI_API_KEY     --value '...'
-aws ssm put-parameter --type SecureString --name /airport-agent/ELEVENLABS_API_KEY --value '...'
-aws ssm put-parameter --type SecureString --name /airport-agent/APP_ACCESS_CODE    --value '...'
+aws ssm put-parameter --type SecureString --name /capacity-screen/OPENAI_API_KEY     --value '...'
+aws ssm put-parameter --type SecureString --name /capacity-screen/ELEVENLABS_API_KEY --value '...'
+aws ssm put-parameter --type SecureString --name /capacity-screen/APP_ACCESS_CODE    --value '...'
 ```
 
 ECS injects them as environment variables when the task starts; they are not in the image or the task
@@ -34,20 +34,20 @@ definition. Rotating one means updating the parameter and starting a new deploym
 ## 2. Build and push the image to ECR
 
 ```bash
-aws ecr create-repository --repository-name airport-agent --image-scanning-configuration scanOnPush=true
+aws ecr create-repository --repository-name capacity-screen --image-scanning-configuration scanOnPush=true
 aws ecr get-login-password | docker login --username AWS --password-stdin <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
-docker build --platform linux/amd64 -t <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/airport-agent:<IMAGE_TAG> .
-docker push <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/airport-agent:<IMAGE_TAG>
+docker build --platform linux/amd64 -t <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/capacity-screen:<IMAGE_TAG> .
+docker push <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/capacity-screen:<IMAGE_TAG>
 ```
 
 Use the git commit SHA as `<IMAGE_TAG>` so each running task maps to a commit.
 
 ## 3. Run on Fargate behind an ALB with HTTPS
 
-1. Log group `/ecs/airport-agent` with a retention period (for example 30 days).
+1. Log group `/ecs/capacity-screen` with a retention period (for example 30 days).
 2. The conversations table: `aws cloudformation deploy --template-file deploy/dynamodb-threads.yaml
-   --stack-name airport-agent-threads` (its IAM user is for Lightsail, which cannot assume a role; on ECS the task role below replaces it).
-3. IAM roles `airport-agent-execution` (policy above, trust `ecs-tasks.amazonaws.com`) and `airport-agent-task`
+   --stack-name capacity-screen-threads` (its IAM user is for Lightsail, which cannot assume a role; on ECS the task role below replaces it).
+3. IAM roles `capacity-screen-execution` (policy above, trust `ecs-tasks.amazonaws.com`) and `capacity-screen-task`
    (same trust, `iam-task-role-policy.json`).
 4. `aws ecs register-task-definition --cli-input-json file://deploy/ecs-task-definition.json`
 5. An Application Load Balancer in public subnets with an HTTPS listener (ACM certificate for the demo

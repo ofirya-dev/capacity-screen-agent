@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.analytics.store import Store
-from airport_agent.evals.golden import REPO_ROOT
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.analytics.store import Store
+from capacity_screen.evals.golden import REPO_ROOT
 
 
 @pytest.fixture(scope="session")

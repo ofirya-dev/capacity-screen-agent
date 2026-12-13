@@ -11,9 +11,9 @@ import openai
 import pytest
 from openai import omit
 
-from airport_agent.agent import ConfigError, build_agent
-from airport_agent.agent.config import settings_from_env
-from airport_agent.agent.llm import (
+from capacity_screen.agent import ConfigError, build_agent
+from capacity_screen.agent.config import settings_from_env
+from capacity_screen.agent.llm import (
     LLMCompleted,
     LLMError,
     LLMReasoningDelta,
@@ -207,7 +207,7 @@ def test_settings_parse_optional_values() -> None:
 
 
 def test_build_agent_wires_an_openai_client(table: Any) -> None:
-    from airport_agent.agent.testing import offline_registry
+    from capacity_screen.agent.testing import offline_registry
 
     agent = build_agent(
         {"OPENAI_API_KEY": "test-key", "OPENAI_MODEL": "m"}, offline_registry(table)
@@ -217,7 +217,7 @@ def test_build_agent_wires_an_openai_client(table: Any) -> None:
 
 
 def test_build_agent_keeps_conversations_in_the_named_file(table: Any, tmp_path: Any) -> None:
-    from airport_agent.agent.testing import offline_registry
+    from capacity_screen.agent.testing import offline_registry
 
     env = {"OPENAI_API_KEY": "k", "OPENAI_MODEL": "m", "THREADS_DB": str(tmp_path / "t.sqlite")}
     agent = build_agent(env, offline_registry(table))

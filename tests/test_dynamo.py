@@ -9,11 +9,11 @@ import boto3
 import pytest
 from moto import mock_aws
 
-from airport_agent.agent.session import Session, SessionStore
-from airport_agent.api.threads import MAX_TITLE_CHARS
-from airport_agent.dynamo import MAX_ITEM_BYTES, DynamoSessionBackend, DynamoThreadStore
+from capacity_screen.agent.session import Session, SessionStore
+from capacity_screen.api.threads import MAX_TITLE_CHARS
+from capacity_screen.dynamo import MAX_ITEM_BYTES, DynamoSessionBackend, DynamoThreadStore
 
-TABLE = "airport-agent-threads-test"
+TABLE = "capacity-screen-threads-test"
 DAY = 86_400.0
 
 
@@ -148,10 +148,10 @@ def test_expired_and_missing_sessions_load_as_none() -> None:
 
 
 def test_threads_table_setting_chooses_dynamodb_for_threads_and_sessions() -> None:
-    from airport_agent.agent import _sessions
-    from airport_agent.api.app import open_threads
-    from airport_agent.api.settings import Settings
-    from airport_agent.api.threads import ThreadStore
+    from capacity_screen.agent import _sessions
+    from capacity_screen.api.app import open_threads
+    from capacity_screen.api.settings import Settings
+    from capacity_screen.api.threads import ThreadStore
 
     assert isinstance(open_threads(Settings(threads_table=TABLE)), DynamoThreadStore)
     assert isinstance(open_threads(Settings()), ThreadStore)

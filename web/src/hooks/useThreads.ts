@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, deleteThread, friendlyError, getThread, streamChat } from "@/lib/api";
 import type { AgentEvent, AssistantMessage, ChatMessage, StoredThread } from "@/lib/types";
 
-const INDEX_KEY = "airport-agent.threads";
-const ACTIVE_KEY = "airport-agent.active-thread";
+const INDEX_KEY = "capacity-screen.threads";
+const ACTIVE_KEY = "capacity-screen.active-thread";
 const MAX_LISTED = 50;
 
 export function applyEvent(message: AssistantMessage, event: AgentEvent): AssistantMessage {

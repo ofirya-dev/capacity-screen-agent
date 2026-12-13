@@ -7,8 +7,8 @@ import httpx
 import pytest
 import respx
 
-from airport_agent.data.http import Fetcher
-from airport_agent.data.sources import ontime
+from capacity_screen.data.http import Fetcher
+from capacity_screen.data.sources import ontime
 
 HEADER = "Year,Month,Origin,Dest,Cancelled,Distance,TaxiOut,DepDelayMinutes,DepDel15,Extra\n"
 

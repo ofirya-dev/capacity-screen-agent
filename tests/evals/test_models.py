@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.evals.models import MODELS_PATH, Candidate, load_candidates, main
-from airport_agent.evals.scorer import RunRecord
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.evals.models import MODELS_PATH, Candidate, load_candidates, main
+from capacity_screen.evals.scorer import RunRecord
 from tests.evals.test_run import GOLDEN, StubAgent, StubBaseline
 
 MODELS = """
@@ -192,8 +192,8 @@ def test_an_unranked_model_renders_as_not_ranked(
 def test_a_bedrock_row_is_called_in_its_own_region(monkeypatch: pytest.MonkeyPatch) -> None:
     import boto3
 
-    from airport_agent.evals.baseline import BedrockBaseline
-    from airport_agent.evals.models import default_generic_factory
+    from capacity_screen.evals.baseline import BedrockBaseline
+    from capacity_screen.evals.models import default_generic_factory
 
     regions: list[str] = []
     monkeypatch.setattr(boto3, "client", lambda service, region_name: regions.append(region_name))

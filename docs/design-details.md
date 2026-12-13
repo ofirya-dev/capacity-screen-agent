@@ -4,7 +4,7 @@ Date: 2026-12-07. Supporting detail for [design.md](design.md): the full data fl
 formulas, worked answers for the brief's four questions, the grounding rules, the runtime limits,
 and how the design would be built, run and scaled. Numbers are from the snapshot built 2026-12-07
 (T-100 2025-09 to 2026-08, On-Time 2025-10 to 2026-09, DOT airfare 2025-Q2 to 2026-Q1) and are
-reproduced by `uv run airport-agent brief`.
+reproduced by `uv run capacity-screen brief`.
 
 ## A. Data flow and runtime
 
@@ -19,7 +19,7 @@ flowchart LR
     end
     Ingestion --> SNAP[("data/snapshot<br/>Parquet + manifest.json")]
     SNAP --> AN["Analytics (DuckDB SQL + Python)<br/>KPIs, score, congestion,<br/>long-haul, unmet demand"]
-    AN --> CLI[CLI: airport-agent]
+    AN --> CLI[CLI: capacity-screen]
     AN --> TOOLS["Tool registry<br/>8 typed tools"]
     FAA[FAA NAS Status API<br/>live, shown not scored] --> TOOLS
     TOOLS --> LOOP["Agent loop<br/>OpenAI tool calling<br/>+ grounding check + trace"]
@@ -181,7 +181,7 @@ Summing monthly shortfalls keeps peak-month pressure from being averaged away. T
 floor at the stated ceiling: travellers who never found a seat are not in the data. SFO: T12M
 load factor 81.7%, one month above 85%, a shortfall of 67,382 seats, about 396 departures at 170
 seats (about one a day, 0.2% of its 32.5 million T12M seats). The figure depends heavily on the
-ceiling: at 80% (`uv run airport-agent unmet-demand SFO --target-load-factor 0.80`) nine months
+ceiling: at 80% (`uv run capacity-screen unmet-demand SFO --target-load-factor 0.80`) nine months
 are above it and the shortfall is 850,127 seats, about 4,997 departures. Evidence percentiles:
 load factor 87th, fare premium 87th, taxi-out 97th, share delayed 15+ minutes 85th, growth 48th.
 Each reading is fixed text: "high" at the 75th percentile or above, "low" at the 25th or below.

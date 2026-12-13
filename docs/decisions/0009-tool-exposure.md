@@ -17,7 +17,7 @@ part, so they should be usable outside our chat app too, without copying logic.
 
 ## Decision
 
-`src/airport_agent/mcp_server.py` serves the same tool registry the agent uses (`make mcp`).
+`src/capacity_screen/mcp_server.py` serves the same tool registry the agent uses (`make mcp`).
 The CLI stays as a human and reviewer interface, not as an agent tool.
 
 ## Consequences

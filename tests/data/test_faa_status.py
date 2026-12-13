@@ -4,7 +4,7 @@ import httpx
 import pytest
 import respx
 
-from airport_agent.data.faa_status import STATUS_URL, fetch_status, parse_status
+from capacity_screen.data.faa_status import STATUS_URL, fetch_status, parse_status
 
 FIXTURE = (Path(__file__).parent / "fixtures" / "faa_status.xml").read_bytes()
 

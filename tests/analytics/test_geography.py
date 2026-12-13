@@ -1,9 +1,9 @@
-from airport_agent.analytics.geography import (
+from capacity_screen.analytics.geography import (
     airports_in_states,
     region_states,
     resolve_airport,
 )
-from airport_agent.analytics.kpis import KpiTable
+from capacity_screen.analytics.kpis import KpiTable
 
 
 def test_region_names_are_forgiving() -> None:

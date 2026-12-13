@@ -6,12 +6,12 @@ import logging
 
 import pytest
 
-from airport_agent.api.app import configure_logging
+from capacity_screen.api.app import configure_logging
 
 
 def test_app_loggers_emit_info_once(capsys: pytest.CaptureFixture[str]) -> None:
     configure_logging()
     configure_logging()  # idempotent
-    logging.getLogger("airport_agent.trace").info('{"event":"agent_turn"}')
+    logging.getLogger("capacity_screen.trace").info('{"event":"agent_turn"}')
     err = capsys.readouterr().err
     assert err.count('{"event":"agent_turn"}') == 1

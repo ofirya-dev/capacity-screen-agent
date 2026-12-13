@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Conversation store for the airport agent demo: one DynamoDB table (threads, turns and agent
+  Conversation store for the capacity screen demo: one DynamoDB table (threads, turns and agent
   context, removed by TTL 30 days after last write) and an IAM user that can read and write that
   table only. The user's access key is created outside this template so it never appears in
   stack outputs. See docs/decisions/0012-conversation-storage-dynamodb.md.
@@ -8,7 +8,7 @@ Description: >-
 Parameters:
   TableName:
     Type: String
-    Default: airport-agent-threads
+    Default: capacity-screen-threads
 
 Resources:
   Threads:
@@ -31,20 +31,20 @@ Resources:
       PointInTimeRecoverySpecification:
         PointInTimeRecoveryEnabled: true
       Tags:
-        - {Key: project, Value: airport-agent}
+        - {Key: project, Value: capacity-screen}
         - {Key: data, Value: user-conversations}
 
   AppUser:
     Type: AWS::IAM::User
     Properties:
-      UserName: airport-agent-threads
+      UserName: capacity-screen-threads
       Tags:
-        - {Key: project, Value: airport-agent}
+        - {Key: project, Value: capacity-screen}
 
   AppPolicy:
     Type: AWS::IAM::Policy
     Properties:
-      PolicyName: airport-agent-threads-table
+      PolicyName: capacity-screen-threads-table
       Users: [!Ref AppUser]
       PolicyDocument:
         Version: "2012-10-17"

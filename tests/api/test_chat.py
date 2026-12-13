@@ -9,9 +9,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
 
-from airport_agent.api.agent_port import ChatAgent, default_agent_factory
-from airport_agent.api.app import create_app
-from airport_agent.api.settings import Settings
+from capacity_screen.api.agent_port import ChatAgent, default_agent_factory
+from capacity_screen.api.app import create_app
+from capacity_screen.api.settings import Settings
 from tests.api.conftest import (
     ErrorEvent,
     MakeClient,
@@ -187,8 +187,8 @@ def test_a_session_answers_one_turn_at_a_time(make_client: MakeClient) -> None:
 
 
 def test_default_factory_loads_the_agent_module_lazily(monkeypatch: pytest.MonkeyPatch) -> None:
-    module = ModuleType("airport_agent.agent")
+    module = ModuleType("capacity_screen.agent")
     sentinel = StubAgent()
     module.build_agent = lambda: sentinel  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "airport_agent.agent", module)
+    monkeypatch.setitem(sys.modules, "capacity_screen.agent", module)
     assert default_agent_factory() is sentinel

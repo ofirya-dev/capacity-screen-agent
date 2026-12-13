@@ -1,6 +1,6 @@
 import type { AgentEvent, Health, SnapshotManifest, StoredThread } from "./types";
 
-const CODE_KEY = "airport-agent.access-code";
+const CODE_KEY = "capacity-screen.access-code";
 
 export class ApiError extends Error {
   readonly status: number;

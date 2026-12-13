@@ -22,7 +22,7 @@ ground truth for each question, so most checks can be deterministic.
 ## Decision
 
 Cases live in `evals/golden.yaml`: the brief's four questions, follow-ups, out-of-scope and
-adversarial prompts. `uv run python -m airport_agent.evals.run` (or `make eval`) runs each case
+adversarial prompts. `uv run python -m capacity_screen.evals.run` (or `make eval`) runs each case
 through the agent and through the same OpenAI model with no tools, scores both, and writes
 `docs/eval-results.md`. Expected values are computed by the analytics functions at run time,
 never typed by hand.

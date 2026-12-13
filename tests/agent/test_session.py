@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from airport_agent.agent.session import (
+from capacity_screen.agent.session import (
     TRIMMED_OUTPUT,
     Session,
     SessionStore,

@@ -6,12 +6,12 @@ from typing import Any
 
 import pytest
 
-from airport_agent.agent import FinalEvent, Grounding, LLMError
-from airport_agent.agent import core as agent_core
-from airport_agent.agent.grounding import check_grounding as check_numbers
-from airport_agent.agent.grounding import evidence_numbers, extract_numbers
-from airport_agent.agent.testing import fake_agent, offline_registry, tool_call
-from airport_agent.analytics.kpis import KpiTable
+from capacity_screen.agent import FinalEvent, Grounding, LLMError
+from capacity_screen.agent import core as agent_core
+from capacity_screen.agent.grounding import check_grounding as check_numbers
+from capacity_screen.agent.grounding import evidence_numbers, extract_numbers
+from capacity_screen.agent.testing import fake_agent, offline_registry, tool_call
+from capacity_screen.analytics.kpis import KpiTable
 
 
 def check_grounding(text: str, evidence: list[Any]) -> Grounding:
@@ -216,7 +216,7 @@ def test_session_evidence_is_numbers_and_capped(table: KpiTable) -> None:
 
 
 def test_values_rounded_for_the_model_count_as_support() -> None:
-    from airport_agent.agent.testing import fake_agent, tool_call
+    from capacity_screen.agent.testing import fake_agent, tool_call
 
     # LAX's load factor is 0.81949... in the snapshot; the model receives it rounded to 0.8195
     # and may fairly report "82.0%". That must not be flagged as an invented number.

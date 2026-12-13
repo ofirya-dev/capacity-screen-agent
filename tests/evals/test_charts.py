@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.evals import charts
-from airport_agent.evals.models import main as models_main
-from airport_agent.evals.run import main as run_main
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.evals import charts
+from capacity_screen.evals.models import main as models_main
+from capacity_screen.evals.run import main as run_main
 from tests.evals.test_models import MODELS
 from tests.evals.test_run import GOLDEN, StubAgent, StubBaseline
 

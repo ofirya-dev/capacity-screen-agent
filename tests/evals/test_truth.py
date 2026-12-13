@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from airport_agent.analytics.congestion import compare_congestion
-from airport_agent.analytics.geography import airports_in_states, region_states
-from airport_agent.analytics.kpis import KpiTable
-from airport_agent.analytics.long_haul import long_haul_share
-from airport_agent.analytics.scoring import rank_airports
-from airport_agent.analytics.unmet_demand import unmet_demand
-from airport_agent.evals.golden import Case, Check, load_cases
-from airport_agent.evals.truth import GroundTruthError, case_truth, numbers_in, resolve_check
+from capacity_screen.analytics.congestion import compare_congestion
+from capacity_screen.analytics.geography import airports_in_states, region_states
+from capacity_screen.analytics.kpis import KpiTable
+from capacity_screen.analytics.long_haul import long_haul_share
+from capacity_screen.analytics.scoring import rank_airports
+from capacity_screen.analytics.unmet_demand import unmet_demand
+from capacity_screen.evals.golden import Case, Check, load_cases
+from capacity_screen.evals.truth import GroundTruthError, case_truth, numbers_in, resolve_check
 
 
 def test_golden_set_loads_and_covers_every_category() -> None:

@@ -1,5 +1,5 @@
 /**
- * Shapes of the analytics results the tools return (src/airport_agent/analytics), and a classifier
+ * Shapes of the analytics results the tools return (src/capacity_screen/analytics), and a classifier
  * that picks the right card from the shape of a tool result, not from the tool name alone.
  */
 import type { JsonObject } from "./types";

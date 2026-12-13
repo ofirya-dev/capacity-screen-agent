@@ -23,7 +23,7 @@ README promised 30-day retention, which the demo did not keep.
 
 ## Decision
 
-- `airport_agent.dynamo` implements the same thread store and session backend over one table
+- `capacity_screen.dynamo` implements the same thread store and session backend over one table
   (`pk` = thread id; `sk` = `thread`, `turn#000001`..., `session`). The app uses it when
   `THREADS_TABLE` is set; SQLite stays the default for local runs and tests.
 - Retention: every item carries `expires_at` = last write + 30 days and DynamoDB TTL deletes it.
@@ -73,4 +73,4 @@ redeployed, and the conversation reopens with a follow-up that keeps its context
    `AWS_REGION` and the key to the Lightsail deployment.
 2. Rollback: redeploy without `THREADS_TABLE` (back to SQLite in the container), then delete
    the access key and the stack (`aws cloudformation delete-stack --stack-name
-   airport-agent-threads`), which deletes the table and the user.
+   capacity-screen-threads`), which deletes the table and the user.
