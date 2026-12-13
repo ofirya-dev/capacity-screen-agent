@@ -27,6 +27,9 @@ dependencies = [
 [project.scripts]
 capacity-screen = "capacity_screen.cli:main"
 capacity-screen-mcp = "capacity_screen.mcp_server:main"
+# Earlier command names, kept so existing instructions still work.
+airport-agent = "capacity_screen.cli:main"
+airport-agent-mcp = "capacity_screen.mcp_server:main"
 
 [dependency-groups]
 dev = [
